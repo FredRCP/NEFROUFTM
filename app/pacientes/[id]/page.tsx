@@ -14,26 +14,22 @@ export default async function DetalhePacientePage({
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) redirect("/login");
 
-  const { data: medico } = await supabase
-    .from("medicos").select("*").eq("id", user.id).maybeSingle();
-
-  const { data: acompanhamento } = await supabase
-    .from("acompanhamentos_nefro")
-    .select(`*, paciente:pacientes(*), internacao:internacoes(*)`)
-    .eq("id", id).maybeSingle();
+  // Consultas independentes rodando em paralelo (antes eram uma após a outra)
+  const [{ data: medico }, { data: acompanhamento }, { data: evolucoes }] = await Promise.all([
+    supabase.from("medicos").select("*").eq("id", user.id).maybeSingle(),
+    supabase
+      .from("acompanhamentos_nefro")
+      .select(`*, paciente:pacientes(*), internacao:internacoes(*)`)
+      .eq("id", id).maybeSingle(),
+    supabase
+      .from("evolucoes").select(`*, autor:medicos(*)`)
+      .eq("acompanhamento_id", id).order("created_at", { ascending: false }),
+  ]);
 
   if (!acompanhamento) notFound();
 
-  // Busca paciente separadamente para garantir todos os campos (data_nascimento, sexo, etc.)
-  const { data: paciente } = await supabase
-    .from("pacientes")
-    .select("*")
-    .eq("id", acompanhamento.paciente_id)
-    .maybeSingle();
-
-  const { data: evolucoes } = await supabase
-    .from("evolucoes").select(`*, autor:medicos(*)`)
-    .eq("acompanhamento_id", id).order("created_at", { ascending: false });
+  // O join já traz todas as colunas do paciente: não precisa de consulta extra
+  const paciente = acompanhamento.paciente;
 
   const leito = acompanhamento.internacao.enfermaria_leito
     ? `${acompanhamento.internacao.setor.replace(/_/g, " ")} · leito ${acompanhamento.internacao.enfermaria_leito}`

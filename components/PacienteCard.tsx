@@ -14,12 +14,14 @@ interface PacienteCardProps {
   pendencias: Pendencia[];
 }
 
-type Situacao = "hd_hoje" | "hd_amanha" | "sem_hd_programada" | "conservador";
+type Situacao = "hd_hoje" | "hd_amanha" | "sem_hd_programada" | "hd_continua" | "tpe" | "conservador";
 
 const SITUACAO: Record<Situacao, { label: string; cor: string; bg: string }> = {
   hd_hoje: { label: "HD hoje", cor: "var(--red)", bg: "var(--red-dim)" },
   hd_amanha: { label: "HD amanhã", cor: "var(--amber)", bg: "var(--amber-dim)" },
   sem_hd_programada: { label: "Sem HD", cor: "var(--green)", bg: "var(--green-dim)" },
+  hd_continua: { label: "HD contínua", cor: "var(--accent)", bg: "var(--accent-dim)" },
+  tpe: { label: "TPE", cor: "#7c3aed", bg: "#ede9fe" },
   conservador: { label: "Conservador", cor: "#0f766e", bg: "#ccfbf1" },
 };
 
@@ -74,6 +76,8 @@ export function PacienteCard({ acompanhamento, paciente, internacao, pendencias 
   return (
     <div
       onClick={() => router.push(`/pacientes/${acompanhamento.id}`)}
+      onMouseEnter={() => router.prefetch(`/pacientes/${acompanhamento.id}`)}
+      onTouchStart={() => router.prefetch(`/pacientes/${acompanhamento.id}`)}
       role="button"
       tabIndex={0}
       onKeyDown={(e) => e.key === "Enter" && router.push(`/pacientes/${acompanhamento.id}`)}
