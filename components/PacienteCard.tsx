@@ -108,14 +108,14 @@ export function PacienteCard({ acompanhamento, paciente, internacao, pendencias 
         <div className="flex flex-1 flex-col items-center justify-center gap-3 px-1 text-center">
           {internacao.enfermaria_leito ? (
             <p className="text-[22px] font-black leading-none sm:text-[20px]" style={{ color: "var(--accent)" }}>
-              🛏 {internacao.enfermaria_leito}
+              <span className="hidden sm:inline">🛏 </span>{internacao.enfermaria_leito}
             </p>
           ) : (
             <p className="text-[13px] font-bold" style={{ color: "var(--accent)" }}>
-              🛏 {internacao.setor.replace(/_/g, " ")}
+              <span className="hidden sm:inline">🛏 </span>{internacao.setor.replace(/_/g, " ")}
             </p>
           )}
-          <p className="line-clamp-2 text-[16px] font-extrabold uppercase sm:text-[15px]" style={{ color: "var(--text)", lineHeight: 1.2 }}>
+          <p className="line-clamp-2 text-[16px] font-extrabold uppercase sm:text-[20px]" style={{ color: "var(--text)", lineHeight: 1.2 }}>
             {nomeAbreviado(paciente.nome)}
           </p>
 
