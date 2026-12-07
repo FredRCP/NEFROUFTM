@@ -35,11 +35,9 @@ const DIAGNOSTICO_LABEL: Record<string, string> = {
 const AMARELO_BORDA = "#f59e0b";
 const AMARELO_FUNDO = "#fef3c7";
 
-/** Primeiro e segundo nome, em maiúsculas. */
+/** Nome completo em maiúsculas (quebra em até duas linhas no card). */
 function nomeAbreviado(nomeCompleto: string): string {
-  const partes = nomeCompleto.trim().split(/\s+/).filter(Boolean);
-  const base = partes.length <= 2 ? partes.join(" ") : `${partes[0]} ${partes[1]}`;
-  return base.toUpperCase();
+  return nomeCompleto.trim().split(/\s+/).filter(Boolean).join(" ").toUpperCase();
 }
 
 export function PacienteCard({ acompanhamento, paciente, internacao, pendencias }: PacienteCardProps) {
@@ -80,13 +78,12 @@ export function PacienteCard({ acompanhamento, paciente, internacao, pendencias 
       tabIndex={0}
       onKeyDown={(e) => e.key === "Enter" && router.push(`/pacientes/${acompanhamento.id}`)}
       title="Abrir ficha"
-      className="flex cursor-pointer flex-col overflow-hidden rounded-xl transition hover:-translate-y-0.5"
+      className="flex aspect-[3/4] cursor-pointer flex-col overflow-hidden rounded-xl transition hover:-translate-y-0.5 sm:aspect-[3/3.2]"
       style={{
         background: "var(--card)",
         border: temPendencia ? `2px solid ${AMARELO_BORDA}` : "1px solid var(--border)",
         borderLeft: `4px solid ${temPendencia ? AMARELO_BORDA : avaliado ? "var(--green)" : "var(--red)"}`,
         boxShadow: "var(--nc-shadow-sm)",
-        aspectRatio: "3 / 3.2",
       }}
     >
       {/* Faixa de status: clicar alterna a avaliação */}
@@ -107,34 +104,32 @@ export function PacienteCard({ acompanhamento, paciente, internacao, pendencias 
       </button>
 
       <div className="flex min-h-0 flex-1 flex-col px-3 pb-2 pt-2.5">
-        {/* Nome à esquerda, leito à direita */}
-        <div className="flex items-start justify-between gap-2">
-          <div className="min-w-0">
-            <p className="line-clamp-2 font-extrabold uppercase" style={{ color: "var(--text)", fontSize: 14, lineHeight: 1.2 }}>
-              {nomeAbreviado(paciente.nome)}
-            </p>
-          </div>
+        {/* Leito, nome e diagnóstico centralizados no meio do card */}
+        <div className="flex flex-1 flex-col items-center justify-center gap-3 px-1 text-center">
           {internacao.enfermaria_leito ? (
-            <p className="shrink-0 whitespace-nowrap text-right font-extrabold" style={{ color: "var(--accent)", fontSize: 14 }}>
+            <p className="text-[22px] font-black leading-none sm:text-[20px]" style={{ color: "var(--accent)" }}>
               🛏 {internacao.enfermaria_leito}
             </p>
           ) : (
-            <p className="shrink-0 text-right text-[11px] font-bold" style={{ color: "var(--accent)" }}>
+            <p className="text-[13px] font-bold" style={{ color: "var(--accent)" }}>
               🛏 {internacao.setor.replace(/_/g, " ")}
             </p>
           )}
-        </div>
+          <p className="line-clamp-2 text-[16px] font-extrabold uppercase sm:text-[15px]" style={{ color: "var(--text)", lineHeight: 1.2 }}>
+            {nomeAbreviado(paciente.nome)}
+          </p>
 
+        {/* Diagnóstico aparece só no desktop; no celular fica fora do card */}
         {acompanhamento.diagnostico_principal && (
           <span
-            className="mt-2 inline-block w-fit max-w-full truncate rounded-md px-2 py-0.5 text-[10px] font-bold"
+            className="mx-auto mt-1 hidden w-fit max-w-full truncate rounded-md px-2 py-0.5 text-[10px] font-bold sm:inline-block"
             style={{ background: "var(--accent-dim)", color: "var(--accent)" }}
           >
             {DIAGNOSTICO_LABEL[acompanhamento.diagnostico_principal] ?? acompanhamento.diagnostico_principal}
           </span>
         )}
+        </div>
 
-        <div className="flex-1" />
 
         {/* Pendências: nome + × para excluir; clicar no nome abre o modal */}
         {temPendencia && (
