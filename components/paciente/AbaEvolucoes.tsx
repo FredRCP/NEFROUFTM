@@ -81,8 +81,7 @@ Diurese residual:     mL/24h (ver painel ao lado)
 Exames: Cr:     Ur:     Na:     K:     HCO3:
 
 CD:
-- Programo HD para 
-- Ajustar medicações para diálise`;
+- Programo HD para `;
 
 const MODELO_AVALIACAO = `NEFROLOGIA — AVALIAÇÃO PADRÃO
 
@@ -116,10 +115,19 @@ CD:`;
 
 type ModeloEvolucao = { id: string; titulo: string; sub: string; texto: string };
 
+const MODELO_CATETER = `NOTA DE PROCEDIMENTO – IMPLANTE DE CATETER PARA HEMODIÁLISE
+
+REALIZADO IMPLANTE DE CATETER VENOSO DUPLO LÚMEN NÃO TUNELIZADO PARA HEMODIÁLISE EM VEIA ___, SOB ANESTESIA LOCAL, APÓS ANTISSEPSIA DA REGIÃO E COLOCAÇÃO DE CAMPOS ESTÉREIS.
+
+REALIZADA PUNÇÃO VENOSA PELA TÉCNICA DE SELDINGER, COM PROGRESSÃO DO FIO-GUIA, DILATAÇÃO PROGRESSIVA DO TRAJETO COM DILATADOR E INTRODUÇÃO DO CATETER. FIO-GUIA RETIRADO APÓS A INSERÇÃO DO CATETER. OBTIDOS BOM FLUXO E REFLUXO EM AMBAS AS VIAS. REALIZADAS LAVAGEM DOS LÚMENS, FIXAÇÃO DO CATETER E CURATIVO ESTÉRIL.
+
+PROCEDIMENTO REALIZADO SEM INTERCORRÊNCIAS. PACIENTE TOLEROU BEM, SEM COMPLICAÇÕES IMEDIATAS.`;
+
 const MODELOS: ModeloEvolucao[] = [
   { id: "ira", titulo: "IRA", sub: "KDIGO, metas e cuidados", texto: MODELO_IRA },
   { id: "drc_dialitico", titulo: "DRC dialítico", sub: "Acesso, peso seco e programação de HD", texto: MODELO_DRC_DIALITICO },
   { id: "avaliacao", titulo: "Avaliação padrão", sub: "Avaliação diária da enfermaria", texto: MODELO_AVALIACAO },
+  { id: "cateter", titulo: "Implante de cateter", sub: "Nota de procedimento para HD", texto: MODELO_CATETER },
 ];
 
 
