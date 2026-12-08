@@ -1,11 +1,14 @@
 export default function CarregandoFicha() {
+  // Fixo na janela inteira: centraliza na tela, qualquer que seja o contêiner pai
   return (
     <div
       style={{
-        minHeight: "100dvh",
+        position: "fixed",
+        inset: 0,
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
+        background: "var(--bg)",
         color: "var(--text3)",
         fontSize: 14,
       }}
