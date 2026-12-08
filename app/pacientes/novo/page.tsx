@@ -378,7 +378,7 @@ export default function NovoPacientePage() {
                     <option value="">—</option>
                     <option value="IRA">IRA</option>
                     <option value="DRC_D">DRC dialítica</option>
-                    <option value="IRA_sobre_DRC">IRA sobre DRC</option>
+                    <option value="IRA_sobre_DRC">IRA sobreposta à DRC</option>
                   </select>
                 </div>
                 <div>

@@ -116,7 +116,7 @@ export function AppHeader({ nomeMedico, titulo, centro, voltarHref }: AppHeaderP
         {showMenu && (
           <>
             <div onClick={() => setShowMenu(false)} className="fixed inset-0 z-40" />
-            <div className="absolute top-[120%] right-0 z-50 min-w-50 overflow-hidden rounded-xl border border-(--border) bg-(--card) shadow-(--nc-shadow-md)">
+            <div className="absolute top-[120%] right-0 z-50 w-max min-w-[260px] max-w-[92vw] whitespace-nowrap overflow-hidden rounded-xl border border-(--border) bg-(--card) shadow-(--nc-shadow-md)">
               <div className="border-b border-(--border) bg-(--card2) px-4 py-3">
                 <p className="text-xs font-bold text-(--text)">{nomeExibido}</p>
                 <p className="text-xs text-(--text3) mt-0.5">{nome}</p>

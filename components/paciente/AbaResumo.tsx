@@ -28,7 +28,7 @@ const DIAGNOSTICOS_PRINCIPAIS = [
   { value: "Avaliacao_plasmaferese", label: "Avaliação para plasmaférese" },
   { value: "DHE", label: "Distúrbios Hidroeletrolíticos (DHE)" },
   { value: "DRC_D", label: "DRC dialítica" },
-  { value: "IRA_sobre_DRC", label: "IRA sobre DRC" },
+  { value: "IRA_sobre_DRC", label: "IRA sobreposta à DRC" },
   { value: "Glomerulopatias", label: "Glomerulopatias" },
   { value: "IRA", label: "IRA" },
 ];

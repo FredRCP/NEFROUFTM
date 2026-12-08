@@ -31,7 +31,7 @@ const SEM_CONDUTA = { label: "Definir conduta", cor: "var(--text2)", bg: "var(--
 const DIAGNOSTICO_LABEL: Record<string, string> = {
   IRA: "IRA",
   DRC_D: "DRC dialítica",
-  IRA_sobre_DRC: "IRA sobre DRC",
+  IRA_sobre_DRC: "IRA sobreposta à DRC",
 };
 
 const AMARELO_BORDA = "#f59e0b";
@@ -110,6 +110,8 @@ export function PacienteCard({ acompanhamento, paciente, internacao, pendencias 
       <div className="flex min-h-0 flex-1 flex-col px-3 pb-2 pt-2.5">
         {/* Leito, nome e diagnóstico centralizados no meio do card */}
         <div className="flex flex-1 flex-col items-center justify-center gap-3 px-1 text-center">
+          {/* Altura fixa: o leito fica na mesma posição, mesmo com nome de 1 ou 2 linhas */}
+          <div className="flex h-[44px] items-center justify-center sm:h-[36px]">
           {internacao.enfermaria_leito ? (
             <p className="text-[22px] font-black leading-none sm:text-[20px]" style={{ color: "var(--accent)" }}>
               <span className="hidden sm:inline">🛏 </span>{internacao.enfermaria_leito}
@@ -119,9 +121,12 @@ export function PacienteCard({ acompanhamento, paciente, internacao, pendencias 
               <span className="hidden sm:inline">🛏 </span>{internacao.setor.replace(/_/g, " ")}
             </p>
           )}
-          <p className="line-clamp-2 text-[16px] font-extrabold uppercase sm:text-[20px]" style={{ color: "var(--text)", lineHeight: 1.2 }}>
-            {nomeAbreviado(paciente.nome)}
-          </p>
+          </div>
+          <div className="flex min-h-[2.5em] items-start justify-center px-1">
+            <p className="line-clamp-2 text-[16px] font-extrabold uppercase sm:text-[20px]" style={{ color: "var(--text)", lineHeight: 1.2 }}>
+              {nomeAbreviado(paciente.nome)}
+            </p>
+          </div>
 
         {/* Diagnóstico aparece só no desktop; no celular fica fora do card */}
         {acompanhamento.diagnostico_principal && (

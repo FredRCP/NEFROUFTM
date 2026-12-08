@@ -29,7 +29,7 @@ const DIAGNOSTICOS_PRINCIPAIS = [
  { value: "Avaliacao_plasmaferese",label: "Avaliação para plasmaférese" },
  { value: "DHE",                   label: "Distúrbio Hidroeletrolítico (DHE)" },
  { value: "DRC_D",                 label: "DRC dialítica" },
- { value: "IRA_sobre_DRC",         label: "IRA sobre DRC" },
+ { value: "IRA_sobre_DRC",         label: "IRA sobreposta à DRC" },
  { value: "Glomerulopatias",       label: "Glomerulopatia" },
  { value: "Intoxicacao_exogena",   label: "Intoxicação exógena" },
  { value: "IRA",                   label: "IRA — Injúria Renal Aguda" },

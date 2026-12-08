@@ -50,7 +50,7 @@ function fmtData(iso: string | null) {
 const DIAGNOSTICOS = [
   { value: "IRA", label: "IRA" },
   { value: "DRC_D", label: "DRC dialítica" },
-  { value: "IRA_sobre_DRC", label: "IRA sobre DRC" },
+  { value: "IRA_sobre_DRC", label: "IRA sobreposta à DRC" },
   { value: "Glomerulopatias", label: "Glomerulopatias" },
   { value: "Avaliacao_plasmaferese", label: "Avaliação para plasmaférese" },
   { value: "DHE", label: "Distúrbios Hidroeletrolíticos" },
