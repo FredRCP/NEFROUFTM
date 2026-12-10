@@ -32,7 +32,7 @@ export default function PoliticaPrivacidade() {
           Não há compartilhamento de dados para fins comerciais ou publicidade. Os dados são processados pelo provedor de
           banco de dados e autenticação contratado para o sistema, em nome do serviço.
         </p>
-        <p>Região de armazenamento: [REGIÃO DE HOSPEDAGEM — a confirmar].</p>
+        <p>Região de armazenamento: sa-east-1 (América do Sul - São Paulo).</p>
         <p>Dados podem ser compartilhados com autoridades públicas quando a lei ou ordem judicial exigir.</p>
       </Secao>
 
